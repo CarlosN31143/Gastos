@@ -1,6 +1,6 @@
 // Cache de la app para que abra sin internet.
 // Cambia la versión cada vez que subas cambios a index.html.
-const CACHE = 'misgastos-v6';
+const CACHE = 'misgastos-v8';
 const FILES = ['./', './index.html', './manifest.json', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {
