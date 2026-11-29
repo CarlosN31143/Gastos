@@ -272,10 +272,11 @@ const ico=c=>`<svg class="i"><use href="#c-${esc(String(c).normalize('NFD').repl
 const CTA={banco:'Banco',efectivo:'Efectivo'};
 const cta=m=>m.cuenta||'efectivo';
 const K='misgastos.v1';
-const URL0='https://script.google.com/macros/s/AKfycbyjA37tdgqOI-S36dvhGzMnF_28Vz1Z0qRVTizpYkLT0fSyA06An5JXjydqCSk5A7_j9A/exec';
+const URL0='https://script.google.com/macros/s/AKfycbwxW-HgjD3a2rMMx5Fd5VHf44jSg6cEHzdwq2znzoJw_HLHMgS4YVPefJUGk0Tc_zadvQ/exec';
+const URL_VIEJA='https://script.google.com/macros/s/AKfycbyjA37tdgqOI-S36dvhGzMnF_28Vz1Z0qRVTizpYkLT0fSyA06An5JXjydqCSk5A7_j9A/exec';
 let st={movs:[],borrar:[],url:URL0,tok:'',nombre:'Alfredo',meta:0};
 try{st=Object.assign(st,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
-if(!st.url)st.url=URL0;
+if(!st.url||st.url===URL_VIEJA)st.url=URL0;
 const save=()=>{try{localStorage.setItem(K,JSON.stringify(st))}catch(e){toast('No se pudo guardar en el teléfono')}};
 let cuenta='efectivo',desde='banco',tipo='eg',cat='Comida',ym=hoy().slice(0,7),fil='all',per='m',lastDel=null,toastT=0,syncing=false;
 const pendientes=()=>st.movs.filter(m=>!m.sync).length+st.borrar.length;
